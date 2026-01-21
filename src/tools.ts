@@ -20,6 +20,10 @@ export async function ensureSnapd(): Promise<void> {
     await exec.exec('sudo', ['apt-get', 'update', '-q'])
     await exec.exec('sudo', ['apt-get', 'install', '-qy', 'snapd'])
   }
+  else {
+    core.info('Refreshing snapd...')
+    await exec.exec('sudo', ['snap', 'refresh', 'snapd'])
+  }
   // The Github worker environment has weird permissions on the root,
   // which trip up snap-confine.
   const root = await fs.promises.stat('/')
